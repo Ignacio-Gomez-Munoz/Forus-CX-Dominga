@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CX Toolkit — Recursos para Diseñadoras de Servicios</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0e;
+    --surface: #1a1917;
+    --surface2: #222220;
+    --border: #2e2e2b;
+    --accent: #e8c87a;
+    --accent2: #c4a24e;
+    --text: #f0ede6;
+    --text-muted: #8a8880;
+    --text-dim: #555450;
+    --green: #7bc4a0;
+    --coral: #e07b6a;
+    --blue: #7aace8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 56px 40px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,200,122,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .header-title em { font-style: italic; color: var(--accent); }
+  .header-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .header-meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .meta-chip span { color: var(--accent); font-weight: 500; }
+
+  /* MAIN */
+  .main { max-width: 960px; margin: 0 auto; padding: 0 40px 80px; }
+
+  /* SECTION */
+  .section { margin-top: 56px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--accent);
+    font-style: italic;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* STAT CARDS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    padding: 24px 20px;
+    position: relative;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .stat-context {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* CONTENT CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { border-color: var(--accent2); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .card.green::before { background: var(--green); }
+  .card.coral::before { background: var(--coral); }
+  .card.blue::before { background: var(--blue); }
+  .card.gold::before { background: var(--accent); }
+  .card-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card.green .card-tag { color: var(--green); }
+  .card.coral .card-tag { color: var(--coral); }
+  .card.blue .card-tag { color: var(--blue); }
+  .card.gold .card-tag { color: var(--accent); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .card-tools {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tool-pill {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  /* FRAMEWORK BLOCK */
+  .framework {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .fw-step {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+    transition: background 0.15s;
+  }
+  .fw-step:last-child { border-bottom: none; }
+  .fw-step:hover { background: var(--surface2); }
+  .fw-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--accent);
+    font-style: italic;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+    margin-top: 2px;
+  }
+  .fw-content {}
+  .fw-title {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .fw-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .fw-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 8px;
+    background: rgba(232,200,122,0.1);
+    color: var(--accent);
+  }
+
+  /* INSIGHT BLOCK */
+  .insight-block {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 24px 0;
+  }
+  .insight-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .insight-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .insight-source {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  /* TOOLS TABLE */
+  .tools-list { display: flex; flex-direction: column; gap: 12px; }
+  .tool-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.15s;
+  }
+  .tool-item:hover { border-color: var(--border); }
+  .tool-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+  }
+  .tool-name { font-weight: 500; font-size: 14px; margin-bottom: 3px; }
+  .tool-desc { font-size: 13px; color: var(--text-muted); }
+  .tool-type {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+  .footer p { font-size: 12px; color: var(--text-dim); }
+  .footer-brand { font-family: 'Playfair Display', serif; font-style: italic; color: var(--accent); font-size: 14px; }
+
+  @media (max-width: 600px) {
+    .header, .main { padding-left: 20px; padding-right: 20px; }
+    .stat-num { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="max-width:960px; margin:0 auto;">
+    <div class="header-label">Recursos CX · Diseño de Servicios</div>
+    <h1 class="header-title">El cliente no experimenta<br>tu <em>estrategia.</em><br>Experimenta tu cultura.</h1>
+    <p class="header-sub">Una guía de referencia para diseñadoras de servicios que trabajan en la intersección entre la experiencia del cliente y la organización que la sostiene.</p>
+    <div class="header-meta">
+      <div class="meta-chip">Estudio Proqualitas <span>2024</span></div>
+      <div class="meta-chip">+1.000 organizaciones <span>Chile</span></div>
+      <div class="meta-chip">Actualizado <span>Mayo 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SECCIÓN 1: LOS DATOS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Los datos que toda diseñadora de servicios debería tener en mente</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">de los colaboradores no sabe cuál es el sello de su empresa de cara al cliente</div>
+        <div class="stat-context">Estudio Transformación Cultural · Proqualitas 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">43%</div>
+        <div class="stat-label">percibe brechas críticas en capacitación, protocolos y prácticas frente al cliente</div>
+        <div class="stat-context">Estudio Transformación Cultural · Proqualitas 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">51%</div>
+        <div class="stat-label">nivel de avance en gestión hacia el cliente vs solo 37% en desarrollo de personas</div>
+        <div class="stat-context">Brecha CX vs EX · 14 puntos de diferencia</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">80%</div>
+        <div class="stat-label">de e-NPS alcanzan las organizaciones cuando hay coherencia entre EX y CX</div>
+        <div class="stat-context">vs 41% promedio en Chile sin coherencia</div>
+      </div>
+    </div>
+
+    <div class="insight-block">
+      <div class="insight-label">El principio fundamental</div>
+      <div class="insight-text">"La experiencia del cliente va de la mano de la experiencia del colaborador. Lo que ocurre adentro, siempre se filtra afuera."</div>
+      <div class="insight-source">Mantra CX · Proqualitas</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: FRAMEWORK 4 BANDERITAS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">El modelo de madurez CX — Las 4 etapas</h2>
+    </div>
+    <p style="font-size:13px; color:var(--text-muted); margin-bottom:24px; max-width:600px;">Antes de diseñar una experiencia, es clave saber en qué bandera está parada la organización. Sin esta base, cualquier diseño se convierte en teatro.</p>
+    <div class="framework">
+      <div class="fw-step">
+        <div class="fw-num">1</div>
+        <div class="fw-content">
+          <div class="fw-title">Cultura centrada en el cliente</div>
+          <div class="fw-desc">Definición de pilares y valores culturales. Diagnóstico de la cultura actual. Formación de competencias clave y embajadores de servicio. Sin esta base, el diseño no tiene dónde aterrizar.</div>
+          <span class="fw-badge">Base obligatoria</span>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-num">2</div>
+        <div class="fw-content">
+          <div class="fw-title">Diseño de la experiencia</div>
+          <div class="fw-desc">Construcción del sello de servicio distintivo. Mapeo del viaje del cliente completo (desde que cotiza hasta que se fideliza). Definición de protocolos específicos para los momentos críticos del journey.</div>
+          <span class="fw-badge">El diseño ocurre aquí</span>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-num">3</div>
+        <div class="fw-content">
+          <div class="fw-title">Gestionar y medir</div>
+          <div class="fw-desc">Instalación de mesas de gobernanza CX. Gestión de detractores y planes de acción. Estudio Inside Client (espejo del estudio de colaboradores). Sin medición, el diseño es hipótesis.</div>
+          <span class="fw-badge">Validación continua</span>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-num">4</div>
+        <div class="fw-content">
+          <div class="fw-title">Activación CX</div>
+          <div class="fw-desc">Planes de incentivos y reconocimiento. Campañas comunicacionales internas. Intervenciones lúdicas y concursos para visibilizar buenas prácticas. Mantener viva la cultura del servicio en el tiempo.</div>
+          <span class="fw-badge">Sostenimiento</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: EL DOLOR DEL DISEÑADOR CX -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Por qué el diseño de servicios se rompe antes de llegar al cliente</h2>
+    </div>
+    <div class="cards-grid">
+      <div class="card coral">
+        <div class="card-tag">Error frecuente</div>
+        <div class="card-title">Diseñar sin el colaborador</div>
+        <div class="card-body">El journey del cliente se diseña en un taller con post-its, pero nadie consultó al equipo de terreno. El resultado: un mapa perfecto que nadie ejecuta.</div>
+      </div>
+      <div class="card coral">
+        <div class="card-tag">Error frecuente</div>
+        <div class="card-title">Protocolos sin cultura</div>
+        <div class="card-body">Se definen los protocolos ideales de servicio, pero la cultura organizacional no los sostiene. El protocolo muere en el primer momento de presión operativa.</div>
+      </div>
+      <div class="card coral">
+        <div class="card-tag">Error frecuente</div>
+        <div class="card-title">CX sin alianza con Personas</div>
+        <div class="card-body">El diseñador de servicios empuja la agenda solo, sin el área de RRHH como aliado. El 70% del engagement del colaborador depende de su jefe directo — si el liderazgo no está alineado, el diseño no llega al cliente.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: HERRAMIENTAS Y RECURSOS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Herramientas y marcos de referencia esenciales</h2>
+    </div>
+    <div class="tools-list">
+      <div class="tool-item">
+        <div class="tool-icon">🗺️</div>
+        <div>
+          <div class="tool-name">Customer Journey Map</div>
+          <div class="tool-desc">Mapeo de todos los puntos de contacto desde el primer momento de conciencia hasta la postventa. Incluir emociones del cliente y del colaborador en cada etapa.</div>
+        </div>
+        <div class="tool-type">Diagnóstico</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🪞</div>
+        <div>
+          <div class="tool-name">Inside Client (Espejo del colaborador)</div>
+          <div class="tool-desc">Mide la percepción del cliente sobre la coherencia de la organización. Permite cruzar datos con el estudio interno de colaboradores y detectar la brecha real.</div>
+        </div>
+        <div class="tool-type">Medición</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🧭</div>
+        <div>
+          <div class="tool-name">Sello de Servicio</div>
+          <div class="tool-desc">Definición de las 3-5 conductas distintivas que toda persona de la organización debe demostrar en cada interacción. La diferencia entre un protocolo y un sello es que el sello tiene alma.</div>
+        </div>
+        <div class="tool-type">Diseño</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">📊</div>
+        <div>
+          <div class="tool-name">Modelo 9E de Coherencia Organizacional</div>
+          <div class="tool-desc">Evalúa la alineación entre Estrategia, Ética, Ejecución, Ejemplaridad, Experiencia (EX-CX), Expresión, Energía, Estructura e Innovación. Permite identificar dónde se rompe la cadena antes de que llegue al cliente.</div>
+        </div>
+        <div class="tool-type">Diagnóstico</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🏛️</div>
+        <div>
+          <div class="tool-name">Mesa de Gobernanza CX</div>
+          <div class="tool-desc">Espacio formal donde el equipo de CX trabaja con datos reales (detractores, reclamos, NPS) y define planes de acción concretos. Convierte la retroalimentación del cliente en mejora operativa.</div>
+        </div>
+        <div class="tool-type">Gestión</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">🎯</div>
+        <div>
+          <div class="tool-name">Net Promoter Score (NPS) interno y externo</div>
+          <div class="tool-desc">Medir el e-NPS (empleado) junto al NPS (cliente) revela la correlación directa entre cómo se siente el equipo y cómo recomienda el cliente. La brecha entre ambos es la oportunidad.</div>
+        </div>
+        <div class="tool-type">Medición</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 5: TENDENCIAS 2026 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Tendencias que están redefiniendo el diseño de experiencias en 2026</h2>
+    </div>
+    <div class="cards-grid">
+      <div class="card green">
+        <div class="card-tag">Tendencia</div>
+        <div class="card-title">EX como ventaja competitiva de CX</div>
+        <div class="card-body">Las organizaciones más avanzadas ya no separan la agenda de CX de la de Personas. El colaborador es el primer cliente. Si no vive la experiencia internamente, no puede entregarla externamente.</div>
+        <div class="card-tools">
+          <span class="tool-pill">Employee Journey</span>
+          <span class="tool-pill">Coherencia EX-CX</span>
+        </div>
+      </div>
+      <div class="card blue">
+        <div class="card-tag">Tendencia</div>
+        <div class="card-title">Diseño de servicio para el momento de presión</div>
+        <div class="card-body">Ya no alcanza con diseñar la experiencia ideal. Hay que diseñar específicamente qué hace el equipo cuando algo falla — el cliente juzga a la empresa en el momento de quiebre, no en el momento perfecto.</div>
+        <div class="card-tools">
+          <span class="tool-pill">Recovery Experience</span>
+          <span class="tool-pill">Protocolos de crisis</span>
+        </div>
+      </div>
+      <div class="card gold">
+        <div class="card-tag">Tendencia</div>
+        <div class="card-title">Embajadores de servicio desde adentro</div>
+        <div class="card-body">Formar personas dentro de la organización que lideren la cultura CX desde adentro. No depender de consultoras externas para sostener la experiencia — instalar la capacidad internamente.</div>
+        <div class="card-tools">
+          <span class="tool-pill">Embajadores culturales</span>
+          <span class="tool-pill">Multiplicadores</span>
+        </div>
+      </div>
+      <div class="card coral">
+        <div class="card-tag">Tendencia</div>
+        <div class="card-title">Datos cualitativos + cuantitativos integrados</div>
+        <div class="card-body">El NPS solo ya no alcanza. Las organizaciones líderes cruzan datos de satisfacción con datos de clima interno y desempeño para tener una visión 360° de dónde se están generando las brechas.</div>
+        <div class="card-tools">
+          <span class="tool-pill">People Analytics</span>
+          <span class="tool-pill">360° Coherencia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 6: EL ROL DEL DISEÑADOR CX HOY -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">El nuevo rol del diseñador de servicios en una organización</h2>
+    </div>
+
+    <div class="insight-block">
+      <div class="insight-label">El cambio de paradigma</div>
+      <div class="insight-text">"El diseñador de servicios ya no solo diseña el viaje del cliente. Diseña las condiciones internas para que ese viaje sea posible."</div>
+    </div>
+
+    <div class="cards-grid" style="margin-top:24px;">
+      <div class="card green">
+        <div class="card-tag">Antes</div>
+        <div class="card-title">Diseñar la experiencia del cliente</div>
+        <div class="card-body">Workshops de journey mapping. Blueprints. Prototipos. Propuesta de valor. El diseñador como arquitecto del servicio ideal.</div>
+      </div>
+      <div class="card gold">
+        <div class="card-tag">Ahora</div>
+        <div class="card-title">Diseñar la organización que entrega esa experiencia</div>
+        <div class="card-body">Alinear cultura, liderazgo, protocolos y métricas para que el servicio diseñado sea ejecutable. El diseñador como puente entre CX y Personas.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 24px;">
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px;">Las preguntas que definen si el diseño va a funcionar</p>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="color:var(--accent); font-family:'Playfair Display', serif; font-style:italic; font-size:18px; flex-shrink:0; line-height:1.3;">?</span>
+          <p style="font-size:14px; color:var(--text);">¿El equipo que va a ejecutar este servicio sabe exactamente cómo quiere ser visto por el cliente?</p>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="color:var(--accent); font-family:'Playfair Display', serif; font-style:italic; font-size:18px; flex-shrink:0; line-height:1.3;">?</span>
+          <p style="font-size:14px; color:var(--text);">¿El liderazgo directo está modelando las conductas que el diseño requiere?</p>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="color:var(--accent); font-family:'Playfair Display', serif; font-style:italic; font-size:18px; flex-shrink:0; line-height:1.3;">?</span>
+          <p style="font-size:14px; color:var(--text);">¿Hay un sistema para detectar cuándo el servicio se está rompiendo antes de que el cliente lo note?</p>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <span style="color:var(--accent); font-family:'Playfair Display', serif; font-style:italic; font-size:18px; flex-shrink:0; line-height:1.3;">?</span>
+          <p style="font-size:14px; color:var(--text);">¿El área de Personas es aliada del proyecto CX o lo desconoce?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>
+      <p>Compilado por Tiquitaca × Proqualitas · Mayo 2026</p>
+      <p style="margin-top:4px;">Basado en el Estudio de Transformación Cultural 2024 y la metodología de Experiencia 360° de Proqualitas.</p>
+    </div>
+    <div class="footer-brand">Proqualitas</div>
+  </div>
+
+</div>
+</body>
+</html>
